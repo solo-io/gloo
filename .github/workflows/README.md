@@ -56,11 +56,6 @@ Docs generation builds the docs that power https://docs.solo.io/gloo-edge/latest
 This Github Action will not run by default on a Draft Pull Request. After a Pull Request is marked as `Ready for Review`
 it will trigger the action to run.
 
-## [Trivy Vulnerability Scanning](./trivy-analysis-scheduled.yaml)
-A scheduled job which scans images released from both the Open Source and Enterprise repositories.
-
-To run the vulnerability locally, check out [the security scanner README](https://github.com/solo-io/gloo/tree/main/docs/cmd/securityscanutils)
-
 ## Future Work
 It would be great to add support for issue comment directives. This would mean that commenting `/sig-ci` would signal CI to run, or `/skip-ci` would auto-succeed CI.
 
