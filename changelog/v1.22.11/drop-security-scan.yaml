@@ -1,0 +1,6 @@
+changelog:
+  - type: NON_USER_FACING
+    resolvesIssue: false
+    description: >-
+      Removes the scheduled security scan workflow, which used the org-wide personal access token to file CVE issues; CVE registration and issue filing move to the release platform.
+      skipCI-kube-tests:true
