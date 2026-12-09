@@ -18,9 +18,9 @@ Name|Version|License
 [fsnotify/fsnotify](https://github.com/fsnotify/fsnotify)|v1.7.0|BSD 3-clause "New" or "Revised" License
 [ghodss/yaml](https://github.com/ghodss/yaml)|v1.0.1-0.20190212211648-25d852aebe32|MIT License
 [go-logr/zapr](https://github.com/go-logr/zapr)|v1.3.0|Apache License 2.0
-[go-openapi/loads](https://github.com/go-openapi/loads)|v0.19.4|Apache License 2.0
-[go-openapi/spec](https://github.com/go-openapi/spec)|v0.19.6|Apache License 2.0
-[go-openapi/swag](https://github.com/go-openapi/swag)|v0.27.3|Apache License 2.0
+[go-openapi/loads](https://github.com/go-openapi/loads)|v0.25.0|Apache License 2.0
+[go-openapi/spec](https://github.com/go-openapi/spec)|v0.22.9|Apache License 2.0
+[go-openapi/swag](https://github.com/go-openapi/swag)|v0.28.0|Apache License 2.0
 [go-swagger/go-swagger](https://github.com/go-swagger/go-swagger)|v0.21.0|Apache License 2.0
 [gogo/googleapis](https://github.com/gogo/googleapis)|v1.4.0|Apache License 2.0
 [gogo/protobuf](https://github.com/gogo/protobuf)|v1.3.2|BSD 3-clause "New" or "Revised" License
@@ -55,9 +55,9 @@ Name|Version|License
 [spf13/pflag](https://github.com/spf13/pflag)|v1.0.7|BSD 3-clause "New" or "Revised" License
 [spf13/viper](https://github.com/spf13/viper)|v1.20.1|MIT License
 [stoewer/go-strcase](https://github.com/stoewer/go-strcase)|v1.3.1|MIT License
-[stretchr/testify](https://github.com/stretchr/testify)|v1.11.1|MIT License
+[stretchr/testify](https://github.com/stretchr/testify)|v1.12.1|MIT License
 [go.opencensus.io](https://go.opencensus.io)|v0.24.0|Apache License 2.0
-[proto/otlp](https://go.opentelemetry.io/proto/otlp)|v1.9.0|Apache License 2.0
+[proto/otlp](https://go.opentelemetry.io/proto/otlp)|v1.11.0|Apache License 2.0
 [go.uber.org/goleak](https://go.uber.org/goleak)|v1.3.0|MIT License
 [go.uber.org/multierr](https://go.uber.org/multierr)|v1.11.0|MIT License
 [go.uber.org/zap](https://go.uber.org/zap)|v1.27.0|MIT License
@@ -66,16 +66,16 @@ Name|Version|License
 [x/mod](https://golang.org/x/mod)|v0.41.0|BSD 3-clause "New" or "Revised" License
 [x/sync](https://golang.org/x/sync)|v0.24.0|BSD 3-clause "New" or "Revised" License
 [x/tools](https://golang.org/x/tools)|v0.51.0|BSD 3-clause "New" or "Revised" License
-[googleapis/api](https://google.golang.org/genproto/googleapis/api)|v0.0.0-20260526163538-3dc84a4a5aaa|Apache License 2.0
-[googleapis/rpc](https://google.golang.org/genproto/googleapis/rpc)|v0.0.0-20260526163538-3dc84a4a5aaa|Apache License 2.0
+[googleapis/api](https://google.golang.org/genproto/googleapis/api)|v0.0.0-20260928230214-8a89bd6388cc|Apache License 2.0
+[googleapis/rpc](https://google.golang.org/genproto/googleapis/rpc)|v0.0.0-20260928230214-8a89bd6388cc|Apache License 2.0
 [google.golang.org/grpc](https://google.golang.org/grpc)|v1.83.2|Apache License 2.0
-[google.golang.org/protobuf](https://google.golang.org/protobuf)|v1.36.11|BSD 3-clause "New" or "Revised" License
+[google.golang.org/protobuf](https://google.golang.org/protobuf)|v1.36.12|BSD 3-clause "New" or "Revised" License
 [AlecAivazis/survey.v1](https://gopkg.in/AlecAivazis/survey.v1)|v1.8.7|MIT License
 [gopkg.in/yaml.v3](https://gopkg.in/yaml.v3)|v3.0.1|MIT License
 [helm/v3](https://helm.sh/helm/v3)|v3.18.5|Apache License 2.0
-[istio.io/api](https://istio.io/api)|v1.27.0-beta.0.0.20250731082105-36763529c462|Apache License 2.0
-[istio.io/client-go](https://istio.io/client-go)|v1.27.0-beta.0.0.20250731082605-b098a6e566f4|Apache License 2.0
-[istio.io/istio](https://istio.io/istio)|v0.0.0-20250808040725-7359d8be2504|Apache License 2.0
+[istio.io/api](https://istio.io/api)|v1.27.8-0.20260228163850-469b1b2d2cfa|Apache License 2.0
+[istio.io/client-go](https://istio.io/client-go)|v1.27.8-0.20260228164351-be89f6f65a7b|Apache License 2.0
+[istio.io/istio](https://istio.io/istio)|v0.0.0-20260403063052-b9159ca3e5d5|Apache License 2.0
 [k8s.io/api](https://k8s.io/api)|v0.33.1|Apache License 2.0
 [k8s.io/apiextensions-apiserver](https://k8s.io/apiextensions-apiserver)|v0.33.1|Apache License 2.0
 [k8s.io/apimachinery](https://k8s.io/apimachinery)|v0.33.1|Apache License 2.0
