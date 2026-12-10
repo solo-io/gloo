@@ -58,5 +58,6 @@
     "Http1SafeMaxConnectionDuration",
     "AppendLocalOverload",
     "StreamFlushTimeout",
-    "ForwardClientCertMatcher"
+    "ForwardClientCertMatcher",
+    "ForwardProtoConfig"
 ]
