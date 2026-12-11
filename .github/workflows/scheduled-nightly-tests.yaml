@@ -21,8 +21,8 @@ on:
   # ON_LTS_UPDATE: Update schedule. The easiest way to do this is probably to update the comment of the oldest branch here to reflect the new LTS branch,
   #  and then use that schedule in the "if" for the new test run job for the LTS. This way, no other schedules need to be changed.
   #  There is no need for the LTS branches to run in any specfic order.
+  # main does not accept PRs, so it has no scheduled run. Its jobs still run on workflow_dispatch.
   schedule:
-    - cron: "0 5 * * *" # every day @ 05:00 UTC, run tests against latest main
     - cron: "0 6 * * 1" # monday    @ 06:00 UTC, run expanded tests against v1.21.x
     - cron: "0 7 * * 1" # monday    @ 07:00 UTC, run expanded tests against v1.20.x
     - cron: "0 8 * * 1" # monday    @ 08:00 UTC, run expanded tests against v1.19.x
@@ -131,7 +131,7 @@ jobs:
 
   end_to_end_tests_main:
     name: End-to-End (branch=main, cluster=${{ matrix.test.cluster-name }}, version=${{ matrix.version-files.label }} )
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.run-kubernetes-end-to-end && inputs.branch == 'main') || github.event.schedule == '0 5 * * *' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run-kubernetes-end-to-end && inputs.branch == 'main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -461,7 +461,7 @@ jobs:
 
   regression_tests_main:
     name: main regression tests (${{ matrix.kube-e2e-test-type }} - ${{ matrix.kube-version.kubectl }})
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.run-regression && inputs.branch == 'main') || github.event.schedule == '0 5 * * *' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run-regression && inputs.branch == 'main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     # Previously, there was an environment variable, RELEASED_VERSION="LATEST" set.  This made use of some internal code:
@@ -613,7 +613,7 @@ jobs:
     name: main performance tests
     # Instead of false, we would want to define: env.ENABLE_PERFORMANCE_TESTS == 'true'
     # Due to https://github.com/actions/runner/issues/1189#issuecomment-880110759, we cannot use env variables in job.if
-    if: ${{ false && ((github.event_name == 'workflow_dispatch' && inputs.run-performance && inputs.branch == 'main') || github.event.schedule == '0 5 * * *') }}
+    if: ${{ false && (github.event_name == 'workflow_dispatch' && inputs.run-performance && inputs.branch == 'main') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -681,7 +681,7 @@ jobs:
 
   kube_gateway_api_conformance_tests_main:
     name: Conformance (branch=main, type=Kubernetes Gateway API, version-file=${{matrix.version-files.label}})
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.run-conformance && inputs.branch == 'main') || github.event.schedule == '0 5 * * *' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run-conformance && inputs.branch == 'main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -903,9 +903,6 @@ jobs:
             trigger="Gloo OSS Manual run"
             branch=${{ inputs.branch }}
             echo "SLACK_CHANNEL=C0314KESVNV" >> $GITHUB_ENV   #slack-integration-testing if manually run
-          elif [[ ${{github.event.schedule == '0 5 * * *'}} = true ]]; then
-            trigger="Gloo OSS nightlies"
-            branch="main"
           elif [[ ${{github.event.schedule == '0 6 * * 1'}} = true ]]; then
             trigger="Gloo OSS weeklies"
             branch="v1.21.x"
