@@ -4,7 +4,7 @@ weight: 10
 description: Set up Server-side TLS for Gloo Gateway
 ---
 
-Gloo Gateway can encrypt traffic coming from external clients over TLS/HTTPS. [We can also configure Gloo Gateway to do mTLS with external clients as well]({{% versioned_link_path fromRoot="/guides/security/tls/client_tls//" %}}). In this document, we'll explore configuring Gloo Gateway for server TLS.
+Gloo Gateway can encrypt traffic coming from external clients over TLS/HTTPS. [We can also configure Gloo Gateway to do mTLS with external clients as well]({{% versioned_link_path fromRoot="/guides/security/tls/client_tls//" %}}). In this document, we'll explore configuring Gloo Gateway for server TLS. To use post-quantum key exchange for client connections, see [Post-quantum cryptography]({{% versioned_link_path fromRoot="/guides/security/tls/post_quantum/" %}}).
 
 ---
 
