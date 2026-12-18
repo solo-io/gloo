@@ -1,0 +1,7 @@
+changelog:
+  - type: NON_USER_FACING
+    description: >-
+      Add a post-quantum cryptography guide to the Gloo Gateway docs, and link to it
+      from the server TLS, Upstream TLS, and FIPS pages.
+
+      skipCI-kube-tests:true
