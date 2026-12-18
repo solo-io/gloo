@@ -109,6 +109,11 @@ func deleteDefaultRevisionTag(istioctlBinary, kubeContext string) error {
 	return nil
 }
 
+// istioImageHub is the registry the e2e Istio installs pull their images from. Istio retired
+// registry.istio.io (istioctl's default hub) on 2026-12-16, and it now refuses anonymous pulls
+// with 403 Forbidden. Docker Hub still publishes the same images.
+const istioImageHub = "docker.io/istio"
+
 // TODO(npolshak): Add Istio dependency to define operator in code instead of writing file
 func generateIstioOperatorFileContent(revision, profile string) string {
 	// use minimal as the default profile if none is provided
@@ -137,8 +142,11 @@ func installIstioOperator(
 		return nil
 	}
 
-	//  istioctl install -y --context <kube-context> -f <operator-file>
-	cmd := exec.Command(istioctlBinary, "install", "-y", "--context", kubeContext, "-f", operatorFile)
+	//  istioctl install -y --context <kube-context> -f <operator-file> --set hub=<istioImageHub>
+	// The hub goes on the command line rather than in the operator file so it also applies when
+	// operatorFile is empty, which is how InstallMinimalIstio calls this.
+	cmd := exec.Command(istioctlBinary, "install", "-y", "--context", kubeContext, "-f", operatorFile,
+		"--set", "hub="+istioImageHub)
 
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return fmt.Errorf("istioctl install failed: %w, output: %s", err, string(out))
