@@ -5,6 +5,7 @@ description: Installing Gloo Gateway Enterprise with FIPS-compliant crypto libra
 ---
 ## Installing FIPS compliant images 
 Gloo Gateway Enterprise binaries have images available that were built with FIPS-compliant crypto libraries.
+For the TLS behavior of the gateway proxy in the FIPS images, such as the allowed key exchange groups, see [Post-quantum cryptography]({{% versioned_link_path fromRoot="/guides/security/tls/post_quantum/#use-fips-images" %}}).
 These can be installed by setting `global.image.fips=true` via Helm.  
 Add the following to your `value-overrides.yaml` file 
 ```yaml
