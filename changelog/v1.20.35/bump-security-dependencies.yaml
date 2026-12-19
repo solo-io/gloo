@@ -1,0 +1,19 @@
+changelog:
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: golang
+    dependencyRepo: net
+    dependencyTag: v0.65.0
+    description: >-
+      Bump golang.org/x/net to v0.65.0 for CVE-2026-97044 and CVE-2026-97047.
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: getkin
+    dependencyRepo: kin-openapi
+    dependencyTag: v0.154.0
+    description: >-
+      Bump github.com/getkin/kin-openapi to v0.154.0 for CVE-2026-142245 and earlier advisories.
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: solo-io
+    dependencyRepo: protoc-gen-openapi
+    dependencyTag: v0.3.1
+    description: >-
+      Bump protoc-gen-openapi to v0.3.1 for compatibility with kin-openapi v0.154.0.
