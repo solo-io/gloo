@@ -5,12 +5,13 @@ description: Installing Gloo Gateway Enterprise with FIPS-compliant crypto libra
 ---
 ## Installing FIPS compliant images 
 Gloo Gateway Enterprise binaries have images available that were built with FIPS-compliant crypto libraries.
-These can be installed by setting `global.image.fips=true` via Helm.  
+These can be installed by setting `global.image.variant=fips` via Helm.
+The older `global.image.fips=true` setting deploys the same images, but it is deprecated.  
 Add the following to your `value-overrides.yaml` file 
 ```yaml
 global:
   image:
-    fips: true
+    variant: fips
 ```
 and use it to override the default values in the Gloo Gateway chart with Helm 3
 ```bash
