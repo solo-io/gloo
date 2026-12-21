@@ -1,0 +1,7 @@
+changelog:
+  - type: NON_USER_FACING
+    description: >-
+      Use the global.image.variant=fips Helm setting on the FIPS page of the Gloo Gateway docs,
+      and note that global.image.fips=true is deprecated.
+
+      skipCI-kube-tests:true
