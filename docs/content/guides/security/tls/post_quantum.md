@@ -24,6 +24,8 @@ The following table shows what you can configure in the latest patch release of 
 
 By default, the gateway proxy uses only classical key exchange in every version. You must turn on hybrid key exchange, as described in the following sections.
 
+For TLS 1.3, the gateway proxy supports the AES-128-GCM, AES-256-GCM, and ChaCha20-Poly1305 cipher suites. The FIPS images support only the two AES-GCM suites. All of these suites use strong authenticated encryption, so you do not need to configure them. The cipher suite setting applies only to TLS 1.2 and earlier.
+
 ## Use hybrid key exchange for clients (L1)
 
 This setup works with the standard images only. With this setup, the gateway offers the hybrid `X25519MLKEM768` group to clients of a Virtual Service that serves HTTPS. Clients that support the hybrid group and TLS 1.3 use it. Clients that do not support it still connect with X25519 or P-256, as long as they shared a group with the gateway before the change. Test the change with your clients before you roll it out, because some old middleboxes fail on the larger TLS ClientHello message of the hybrid group.
