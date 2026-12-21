@@ -32,8 +32,8 @@ For some Gloo Gateway component images, the following image variants are support
 
 * **Standard**: The default image variant provided by Gloo Gateway. The standard variant does not require a tag on the image. 
 * **Distroless**: An image tagged with `-distroless` is a slimmed-down distribution with the minimum set of binary dependencies to run the image, for enhanced performance and security. Distroless images do not contain package managers, shells, or any other programs that are generally found in a standard Linux distribution. The use of distroless variants is a standard practice adopted by various open source projects and proprietary applications.
-* **FIPS** (Enterprise only): An image tagged with `-fips` complies with National Institute of Standards and Technology (NIST) Federal Information Processing Standards (FIPS), for use cases that require federal information processing capabilities. For example, you might provide a cloud service that runs in a Federal Risk and Authorization Management Program ([FedRAMP](https://www.gsa.gov/technology/government-it-initiatives/fedramp)) regulated environment. In such cases, you can use Gloo Gateway's FIPS images without the need for any additional tooling or CLIs.
-* **FIPS and distroless** (Enterprise only): An image tagged with `-fips-distroless` follows the same characteristics of both the distroless and FIPS image variants.
+* **FIPS** (Enterprise only): An image with `-fips` in its name, such as `gloo-ee-fips`, complies with National Institute of Standards and Technology (NIST) Federal Information Processing Standards (FIPS), for use cases that require federal information processing capabilities. For example, you might provide a cloud service that runs in a Federal Risk and Authorization Management Program ([FedRAMP](https://www.gsa.gov/technology/government-it-initiatives/fedramp)) regulated environment. In such cases, you can use Gloo Gateway's FIPS images without the need for any additional tooling or CLIs.
+* **FIPS and distroless** (Enterprise only): An image with `-fips` in its name and `-distroless` in its tag follows the same characteristics of both the distroless and FIPS image variants.
 
 Gloo Gateway supports image variants for the following component images:
 - `access-logger`
@@ -47,7 +47,9 @@ Gloo Gateway supports image variants for the following component images:
 
 You have two options for specifying the variant for a Gloo Gateway image in your Helm values:
 * Specify the image variant for all Gloo Gateway components in the `global.image.variant` Helm field. Supported values include `standard`, `distroless`, `fips`, and `fips-distroless`. If unset, the default value is `standard`.
-* Specify images for individual components by using variant tags in the `gloo.<component>.deployment.image.tag` field of the component's Helm settings, such as `quay.io/solo-io/gloo-ee:v{{< readfile file="static/content/version_gee_latest.md" markdown="true">}}-distroless`.
+* Specify the image variant for an individual component in the `image.variant` field of the component's Helm settings, such as `gloo.gloo.deployment.image.variant`. A component setting overrides the global setting.
+
+Do not add a variant suffix, such as `-fips` or `-distroless`, to the image `tag` field. Changing only the tag does not change the image that the chart selects, because the chart also adds the digest of the selected image.
 
 ## Release cadence
 
