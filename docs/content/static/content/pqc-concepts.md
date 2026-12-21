@@ -1,6 +1,6 @@
 ## About post-quantum cryptography
 
-A large enough quantum computer can break the public-key algorithms that TLS uses today, such as RSA, elliptic-curve Diffie-Hellman (ECDHE), and ECDSA. Post-quantum cryptography (PQC) uses algorithms that resist attacks from both classical computers and quantum computers. No quantum computer that can break these algorithms exists today. This guide shows which post-quantum features your gateway supports, and how to turn them on.
+Post-quantum cryptography (PQC) uses algorithms that resist attacks from both classical computers and quantum computers. A large enough quantum computer could break the public-key algorithms that TLS uses today, such as RSA, elliptic-curve Diffie-Hellman (ECDHE), and ECDSA. No such computer exists yet, but traffic that you send today can already be at risk. This guide shows which post-quantum features your gateway supports and how to turn them on.
 
 PQC affects the parts of TLS in different ways, and with different urgency.
 
@@ -27,7 +27,7 @@ Keep the following points in mind:
 
 **ML-DSA** (FIPS 204) is the NIST-standardized post-quantum signature algorithm. RFC 9881 defines how to use ML-DSA in X.509 certificates, and RFC 9964 defines how to use ML-DSA in JSON Object Signing and Encryption (JOSE), such as JWTs and JSON Web Key Sets (JWKS).
 
-Public certificate authorities (CAs) do not issue ML-DSA certificates for websites. For public certificates, Chrome plans to use Merkle Tree Certificates instead of ML-DSA certificates. For private CAs, Chrome 150 and later accept ML-DSA certificates in TLS 1.3. Private CAs and mTLS can adopt ML-DSA now, when every client and server in the connection supports it. For the current status, see the [Chrome Root Program](https://googlechrome.github.io/chromerootprogram/).
+Public certificate authorities (CAs) do not issue ML-DSA certificates for websites. Private CAs can adopt ML-DSA now, such as for mTLS, when every client and server in the connection supports ML-DSA. For the browser roadmap, see the [Chrome Root Program](https://googlechrome.github.io/chromerootprogram/).
 
 Where you cannot use ML-DSA, use larger classical keys as a **stopgap**:
 
@@ -56,16 +56,14 @@ FIPS 140-3 validates a **cryptographic module**, not a product. A product meets 
 
 FIPS and PQC are separate requirements:
 
-- An algorithm can be standardized, such as ML-KEM in FIPS 203, but still be missing from the validated module that a product uses. In that case, the product can use the algorithm, but that use is **outside the validated boundary** of the module.
-- A hybrid group, such as X25519MLKEM768, combines a shared secret from ML-KEM with a shared secret from a classical algorithm. The result can count as FIPS-approved when the validated module performs the whole hybrid key exchange: the ML-KEM part, and the combination of the two secrets in the TLS 1.3 key derivation. The classical part, such as X25519, does not need to be FIPS-approved.
+- A standardized algorithm is not automatically in a validated module. For example, ML-KEM is in FIPS 203, but the module that a product uses might not include ML-KEM. In that case, the use of ML-KEM is **outside the validated boundary** of the module.
+- A hybrid group, such as X25519MLKEM768, can count as FIPS-approved if the validated module performs the whole exchange. The whole exchange includes the ML-KEM part and the TLS 1.3 key derivation that combines the two secrets. The classical part, such as X25519, does not need FIPS approval.
 
 The gateway proxy in the FIPS images uses a validated module that does not include ML-KEM. If you must meet a FIPS requirement and a PQC requirement at the same time, see [FIPS](#use-fips-images) for which of the two the gateway can meet today.
 
 ## Compliance policies and TLS profiles
 
 A TLS library can group the allowed TLS versions, key exchange groups, cipher suites, and signature algorithms into a named policy. For example, BoringSSL defines policies for FIPS (`FIPS_202205`) and for CNSA. A policy makes sure that a connection uses only the allowed algorithms, even if another setting lists more. The following sections describe which settings and policies the gateway supports.
-
-The gateway proxy supports three TLS 1.3 cipher suites: AES-128-GCM, AES-256-GCM, and ChaCha20-Poly1305. The FIPS images support only the two AES-GCM suites. All of these suites use strong authenticated encryption, so you do not need to configure them. The cipher suite setting applies only to TLS 1.2 and earlier.
 
 ## PQC readiness levels
 
