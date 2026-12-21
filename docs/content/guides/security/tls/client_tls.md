@@ -4,7 +4,7 @@ weight: 20
 description: Set up Gloo Gateway to route to TLS-encrypted services
 ---
 
-You can configure Gloo Gateway to use TLS or mTLS when connecting to upstream services.
+You can configure Gloo Gateway to use TLS or mTLS when connecting to upstream services. To use post-quantum key exchange for Upstream connections, see [Post-quantum cryptography]({{% versioned_link_path fromRoot="/guides/security/tls/post_quantum/" %}}).
 
 {{% notice note %}}
 For certificates that are issued by a trusted certificate authority (CA), the upstream automatically uses TLS when the `useTls: true` setting is included in the static upstream spec, or the port is set to 443 (and `useTls` is not explicitly set to `false`). If the TLS certificate is not trusted or you want to verify the certificate, continue with the following sections.
