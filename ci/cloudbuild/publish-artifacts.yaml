@@ -29,7 +29,7 @@ steps:
   args:
   - '-c'
   - |
-    docker login quay.io --username "solo-io+solobot" --password $$QUAY_IO_PASSWORD
+    docker login quay.io --username "solo-io+gloo-release" --password $$QUAY_IO_PASSWORD
   secretEnv:
   - 'QUAY_IO_PASSWORD'
   waitFor:
@@ -124,7 +124,7 @@ steps:
 
 availableSecrets:
   secretManager:
-  - versionName: projects/solo-public/secrets/gloo-quay-io-password/versions/latest
+  - versionName: projects/solo-public/secrets/gloo-quay-robot-token/versions/latest
     env: QUAY_IO_PASSWORD
 
 timeout: '3600s'
