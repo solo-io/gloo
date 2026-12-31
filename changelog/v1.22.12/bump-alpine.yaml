@@ -1,0 +1,4 @@
+changelog:
+  - type: NON_USER_FACING
+    description: >-
+      Bump alpine base image to 3.25.1 for busybox/ssl_client CVE-2026-124747 and CVE-2026-38754.
